@@ -228,22 +228,13 @@
 
   /* cultos */
   .cartoes-cultos{
-    display:grid;grid-template-columns:1fr auto 1fr 1.15fr;gap:22px;margin-top:44px;align-items:stretch;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;align-items:stretch;
   }
-  .ou-separador{
-    align-self:center;width:46px;height:46px;border-radius:50%;
-    border:1.5px solid var(--dourado);background:#fff;color:var(--azul);
-    display:flex;align-items:center;justify-content:center;
-    font-family:Cinzel,serif;font-weight:700;font-size:15px;letter-spacing:.06em;
-    box-shadow:0 6px 16px rgba(13,34,66,.10);
-  }
-  @media (max-width:860px){
-    .cartoes-cultos{grid-template-columns:1fr}
-    .ou-separador{justify-self:center}
-  }
+  @media (max-width:860px){.cartoes-cultos{grid-template-columns:1fr}}
   .culto{
     background:var(--papel);border:1px solid var(--linha);border-radius:14px;
     padding:30px 26px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
     box-shadow:0 10px 28px rgba(13,34,66,.06);
     transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
   }
@@ -259,9 +250,9 @@
   .culto.culto-destaque .hora{background:transparent;border-color:var(--dourado-claro);color:var(--dourado-claro)}
   .culto .dia{
     font-family:"Cormorant Garamond",serif;font-weight:700;
-    font-size:1.55rem;color:var(--azul-profundo);line-height:1.2;
+    font-size:1.8rem;color:var(--azul-profundo);line-height:1.2;
   }
-  .culto .tipo{margin-top:6px;font-weight:600;color:var(--tinta)}
+  .culto .tipo{margin-top:8px;font-weight:600;font-size:1.02rem;color:var(--tinta)}
   .culto .hora{
     margin-top:14px;display:inline-block;padding:5px 14px;border-radius:999px;
     background:var(--creme);border:1px dashed var(--dourado);
@@ -462,16 +453,15 @@
           <p class="tipo">Culto</p>
           <span class="hora">19:00</span>
         </article>
-        <div class="ou-separador" aria-hidden="true">OU</div>
-        <article class="culto">
-          <p class="dia">Domingo</p>
-          <p class="tipo">Culto</p>
-          <span class="hora">10:00</span>
-        </article>
         <article class="culto culto-destaque">
           <p class="dia">É um dia ou outro</p>
           <p class="tipo">A cada semana, o culto acontece em um dos dois dias, conforme a agenda do mês. Não é nos dois.</p>
           <span class="hora">Confirme o dia e o local</span>
+        </article>
+        <article class="culto">
+          <p class="dia">Domingo</p>
+          <p class="tipo">Culto</p>
+          <span class="hora">10:00</span>
         </article>
       </div>
       <p class="nota-demo">Os cultos acontecem no sábado às 19:00 ou no domingo às 10:00, conforme a confirmação do local na agenda mensal. Nossa sede fica em Fukuroi-shi, na província de Shizuoka. Ainda não temos um local fixo de reunião, por isso o endereço de cada encontro é confirmado com antecedência.</p>
