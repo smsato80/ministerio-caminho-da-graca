@@ -67,9 +67,17 @@
   nav{display:flex;gap:26px;flex-wrap:wrap}
   nav a{
     color:var(--azul);text-decoration:none;font-weight:600;font-size:.95rem;
-    letter-spacing:.02em;
+    letter-spacing:.02em;position:relative;padding-bottom:3px;
+    transition:color .2s ease;
+  }
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;
+    background:var(--dourado);border-radius:2px;
+    transform:scaleX(0);transform-origin:left;transition:transform .25s ease;
   }
   nav a:hover{color:var(--dourado)}
+  nav a:hover::after{transform:scaleX(1)}
+  header.com-sombra{box-shadow:0 6px 22px rgba(13,34,66,.10)}
   @media (max-width:720px){
     nav{display:none}
     .brand span{font-size:.92rem}
@@ -80,7 +88,9 @@
     text-align:center;
     padding:64px 0 58px;
     background:
+      linear-gradient(rgba(247,243,234,.90), rgba(247,243,234,.95)),
       radial-gradient(ellipse 80% 55% at 50% -5%, rgba(227,170,60,.16), rgba(227,170,60,0) 70%),
+      url('assets/hero-amanhecer.jpg') center 30%/cover no-repeat,
       var(--creme);
   }
   .hero .logo{width:min(320px,72vw);margin:0 auto 10px}
@@ -118,14 +128,15 @@
   .btn{
     display:inline-block;padding:13px 30px;border-radius:999px;
     font-weight:700;font-size:.98rem;text-decoration:none;cursor:pointer;
-    border:1px solid var(--azul);transition:all .2s ease;
+    border:1px solid var(--azul);transition:all .22s ease;
   }
   .btn-cheio{background:var(--azul);color:#fff}
-  .btn-cheio:hover{background:var(--azul-profundo)}
+  .btn-cheio:hover{background:var(--azul-profundo);transform:translateY(-2px);box-shadow:0 10px 22px rgba(13,34,66,.22)}
   .btn-vazado{background:transparent;color:var(--azul)}
-  .btn-vazado:hover{border-color:var(--dourado);color:var(--dourado)}
+  .btn-vazado:hover{border-color:var(--dourado);color:var(--dourado);transform:translateY(-2px);box-shadow:0 10px 22px rgba(200,137,27,.18)}
   .btn-dourado{background:var(--dourado);border-color:var(--dourado);color:#fff}
-  .btn-dourado:hover{background:#a96f14;border-color:#a96f14}
+  .btn-dourado:hover{background:#a96f14;border-color:#a96f14;transform:translateY(-2px);box-shadow:0 10px 22px rgba(200,137,27,.28)}
+  .btn:active{transform:scale(.98)}
 
   .regua{width:74px;height:2px;background:var(--dourado);margin:0 auto;border:none}
   .regua-com-cruz{position:relative;width:74px;height:2px;background:var(--dourado);margin:0 auto}
@@ -185,7 +196,15 @@
     background:rgba(255,255,255,.045);
     border:1px solid rgba(227,170,60,.35);
     border-radius:14px;padding:30px 26px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
   }
+  .cartao:hover{
+    transform:translateY(-4px);
+    background:rgba(255,255,255,.075);
+    border-color:rgba(227,170,60,.75);
+    box-shadow:0 16px 32px rgba(0,0,0,.28);
+  }
+  .cartao:active{transform:scale(.99)}
   .cartao .verso{
     font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;
     font-size:1.32rem;line-height:1.45;color:#f4ecd9;
@@ -204,7 +223,18 @@
     background:var(--papel);border:1px solid var(--linha);border-radius:14px;
     padding:30px 26px;text-align:center;
     box-shadow:0 10px 28px rgba(13,34,66,.06);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
   }
+  .culto:hover{
+    transform:translateY(-4px);
+    border-color:rgba(200,137,27,.55);
+    box-shadow:0 18px 36px rgba(13,34,66,.13);
+  }
+  .culto:active{transform:scale(.99)}
+  .culto-destaque{background:var(--azul-profundo);border-color:var(--azul-profundo)}
+  .culto-destaque .dia{color:#fff}
+  .culto-destaque .tipo{color:#c3cede}
+  .culto-destaque .hora{background:transparent;border-color:var(--dourado-claro);color:var(--dourado-claro)}
   .culto .dia{
     font-family:"Cormorant Garamond",serif;font-weight:700;
     font-size:1.55rem;color:var(--azul-profundo);line-height:1.2;
@@ -226,6 +256,37 @@
     max-width:640px;margin:40px auto 0;text-align:center;
     border:1px solid rgba(200,137,27,.45);border-radius:16px;
     padding:36px 30px;background:var(--creme);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .oracao .cartao-oracao:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 36px rgba(13,34,66,.12);
+  }
+
+  /* instagram diario */
+  .instagram-diario{background:var(--creme);text-align:center}
+  .instagram-diario .horarios{
+    display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px;
+  }
+  .instagram-diario .horario{
+    padding:9px 18px;border-radius:999px;background:var(--papel);
+    border:1px solid var(--linha);font-weight:700;color:var(--azul);font-size:.92rem;
+    transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .instagram-diario .horario:hover{
+    transform:translateY(-3px);border-color:rgba(200,137,27,.55);
+    box-shadow:0 12px 24px rgba(13,34,66,.10);
+  }
+  .instagram-diario .horario b{color:var(--dourado)}
+  .instagram-diario .acoes-insta{margin-top:32px}
+
+  /* aparecer rolando */
+  .revela{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+  .revela.visivel{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .revela{opacity:1;transform:none;transition:none}
+    *{transition:none !important}
   }
   .oracao .verso{
     font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;
@@ -323,7 +384,7 @@
 
   <!-- SOBRE / 1 ANO -->
 
-  <section class="vdia" id="versiculo-do-dia">
+  <section class="vdia revela" id="versiculo-do-dia">
     <div class="container">
       <p class="rotulo">Versículo do dia</p>
       <p class="verso" id="vd-texto">&ldquo;O SENHOR é o meu pastor, nada me faltará.&rdquo;</p>
@@ -331,7 +392,7 @@
     </div>
   </section>
 
-  <section class="sobre" id="um-ano">
+  <section class="sobre revela" id="um-ano">
     <div class="container">
       <p class="rotulo">Dezembro de 2026</p>
       <h2>Um ano de caminhada</h2>
@@ -345,7 +406,7 @@
   </section>
 
   <!-- PALAVRA -->
-  <section class="palavra" id="palavra">
+  <section class="palavra revela" id="palavra">
     <div class="container">
       <p class="rotulo">Palavra</p>
       <h2>Para meditar</h2>
@@ -368,7 +429,7 @@
   </section>
 
   <!-- CULTOS -->
-  <section class="cultos" id="cultos">
+  <section class="cultos revela" id="cultos">
     <div class="container">
       <p class="rotulo">Cultos e encontros</p>
       <h2>Quando nos reunimos</h2>
@@ -384,13 +445,18 @@
           <p class="tipo">Culto</p>
           <span class="hora">10:00</span>
         </article>
+        <article class="culto culto-destaque">
+          <p class="dia">Próximo encontro</p>
+          <p class="tipo">Local e data confirmados na agenda do mês</p>
+          <span class="hora">Confirme com antecedência</span>
+        </article>
       </div>
       <p class="nota-demo">Os cultos acontecem no sábado às 19:00 ou no domingo às 10:00, conforme a confirmação do local na agenda mensal. Nossa sede fica em Fukuroi-shi, na província de Shizuoka. Ainda não temos um local fixo de reunião, por isso o endereço de cada encontro é confirmado com antecedência.</p>
     </div>
   </section>
 
   <!-- ORACAO -->
-  <section class="oracao" id="oracao">
+  <section class="oracao revela" id="oracao">
     <div class="container">
       <p class="rotulo">Pedidos de oração</p>
       <h2>Queremos orar com você</h2>
@@ -399,6 +465,24 @@
         <p class="ref">1 Pedro 5:7</p>
         <p>Se você tem um pedido, ele pode ser compartilhado com o ministério. Cada pedido é tratado com discrição e levado em oração.</p>
         <a class="btn btn-dourado" href="https://docs.google.com/forms/d/e/1FAIpQLSe-FcFppHHljzbj6IX73VbQvjg8vjWAyoV0q34MAi7LWthS0A/viewform" target="_blank" rel="noopener">Enviar pedido de oração</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM DIARIO -->
+  <section class="instagram-diario revela" id="instagram">
+    <div class="container">
+      <p class="rotulo">Instagram do ministério</p>
+      <h2>Palavra todos os dias</h2>
+      <p class="intro">No Instagram do ministério, a Palavra chega todos os dias, de manhã à noite, pra você e pra sua família, onde você estiver.</p>
+      <div class="horarios">
+        <span class="horario"><b>06h30</b> Devocional da manhã</span>
+        <span class="horario"><b>12h00</b> Ensinamento</span>
+        <span class="horario"><b>18h30</b> Mensagem do dia</span>
+        <span class="horario"><b>21h30</b> Palavra da noite</span>
+      </div>
+      <div class="acoes-insta">
+        <a class="btn btn-cheio" href="https://www.instagram.com/ministeriocaminhodagraca" target="_blank" rel="noopener">Seguir @ministeriocaminhodagraca</a>
       </div>
     </div>
   </section>
@@ -416,6 +500,28 @@
     <p class="fecho">Fukuroi-shi, província de Shizuoka. Dezembro de 2026, um ano de Caminho da Graça.</p>
   </div>
 </footer>
+
+<script>
+  (function(){
+    var cabecalho = document.querySelector("header");
+    function sombra(){
+      if (cabecalho) { cabecalho.classList.toggle("com-sombra", window.scrollY > 8); }
+    }
+    window.addEventListener("scroll", sombra, {passive:true});
+    sombra();
+    var itens = document.querySelectorAll(".revela");
+    if (!("IntersectionObserver" in window)) {
+      itens.forEach(function(el){ el.classList.add("visivel"); });
+      return;
+    }
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); }
+      });
+    }, {threshold: 0.08});
+    itens.forEach(function(el){ obs.observe(el); });
+  })();
+</script>
 
 <script>
   function ligaAviso(botaoId, avisoId){
