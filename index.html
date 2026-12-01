@@ -241,6 +241,10 @@
   .avisos-lista{margin-top:22px;background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:24px 28px}
   .avisos-lista ul{margin:12px 0 0 20px;text-align:left}
   .avisos-lista li{margin-top:8px;font-size:1.02rem}
+  .agenda-lista{margin-top:22px;background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:24px 28px}
+  .agenda-lista ul{margin:12px 0 0 20px;text-align:left}
+  .agenda-lista li{margin-top:10px;font-size:1.02rem}
+  .agenda-lista a{color:var(--azul);font-weight:600;white-space:nowrap}
 
   /* cultos */
   .cartoes-cultos{
@@ -491,6 +495,10 @@
         <p class="pc-rotulo">Avisos do ministério</p>
         <ul id="avisos-itens"></ul>
       </div>
+      <div class="agenda-lista" id="agenda-lista" hidden>
+        <p class="pc-rotulo">Agenda de dezembro</p>
+        <ul id="agenda-itens"></ul>
+      </div>
       <p class="nota-demo">Os cultos acontecem no sábado às 19:00 ou no domingo às 10:00, conforme a confirmação do local na agenda mensal. Nossa sede fica em Fukuroi-shi, na província de Shizuoka. Ainda não temos um local fixo de reunião, por isso o endereço de cada encontro é confirmado com antecedência.</p>
     </div>
   </section>
@@ -602,6 +610,32 @@
               lista.appendChild(li);
             });
             caixa.hidden = false;
+          }
+        }
+        var agenda = d.agenda || [];
+        if (agenda.length) {
+          var caixaA = document.getElementById("agenda-lista");
+          var listaA = document.getElementById("agenda-itens");
+          if (caixaA && listaA) {
+            agenda.forEach(function(ev){
+              var li = document.createElement("li");
+              var forte = document.createElement("strong");
+              forte.textContent = (ev.dia ? ev.dia + ", " : "") + (ev.data || "") + (ev.hora ? " · " + ev.hora : "");
+              li.appendChild(forte);
+              if (ev.titulo) { li.appendChild(document.createTextNode(" · " + ev.titulo)); }
+              if (ev.local) { li.appendChild(document.createTextNode(" · " + ev.local)); }
+              if (ev.mapaUrl) {
+                li.appendChild(document.createTextNode(" "));
+                var a = document.createElement("a");
+                a.href = ev.mapaUrl;
+                a.target = "_blank";
+                a.rel = "noopener";
+                a.textContent = "(ver no mapa)";
+                li.appendChild(a);
+              }
+              listaA.appendChild(li);
+            });
+            caixaA.hidden = false;
           }
         }
       })
