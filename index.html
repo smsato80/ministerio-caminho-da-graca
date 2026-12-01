@@ -93,7 +93,19 @@
       url('assets/hero-amanhecer.jpg') center 30%/cover no-repeat,
       var(--creme);
   }
-  .hero .logo{width:min(320px,72vw);margin:0 auto 10px}
+  .hero .logo{
+    width:min(320px,72vw);margin:0 auto 10px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .5s ease, filter .5s ease;
+  }
+  .hero .logo:hover, .hero .logo:active, .hero .logo.brilhando{
+    transform:translateY(-4px) scale(1.02);
+    animation:brilho-graca 1.8s ease-in-out infinite;
+  }
+  @keyframes brilho-graca{
+    0%,100%{filter:drop-shadow(0 0 10px rgba(227,170,60,.55)) drop-shadow(0 0 26px rgba(227,170,60,.28))}
+    50%{filter:drop-shadow(0 0 22px rgba(227,170,60,.95)) drop-shadow(0 0 52px rgba(227,170,60,.50))}
+  }
   .selo-ano{
     display:inline-block;
     margin:14px auto 20px;
@@ -286,7 +298,7 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .revela{opacity:1;transform:none;transition:none}
-    *{transition:none !important}
+    *{transition:none !important; animation:none !important}
   }
   .oracao .verso{
     font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;
@@ -509,6 +521,15 @@
     }
     window.addEventListener("scroll", sombra, {passive:true});
     sombra();
+    var logoCentral = document.querySelector(".hero .logo");
+    var tempoBrilho = null;
+    if (logoCentral) {
+      logoCentral.addEventListener("click", function(){
+        logoCentral.classList.add("brilhando");
+        if (tempoBrilho) { clearTimeout(tempoBrilho); }
+        tempoBrilho = setTimeout(function(){ logoCentral.classList.remove("brilhando"); }, 3600);
+      });
+    }
     var itens = document.querySelectorAll(".revela");
     if (!("IntersectionObserver" in window)) {
       itens.forEach(function(el){ el.classList.add("visivel"); });
