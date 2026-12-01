@@ -237,6 +237,7 @@
   .pc-linha{font-size:1.55rem;margin-top:10px;color:var(--azul-profundo,#0d2242)}
   .pc-local{margin-top:8px;font-size:1.05rem}
   .pc-obs{margin-top:6px;font-size:.98rem}
+  .pc-mapa{display:inline-block;margin-top:16px}
   .avisos-lista{margin-top:22px;background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:24px 28px}
   .avisos-lista ul{margin:12px 0 0 20px;text-align:left}
   .avisos-lista li{margin-top:8px;font-size:1.02rem}
@@ -484,6 +485,7 @@
         <p class="pc-linha"><strong id="pc-dia">Sábado</strong> <span id="pc-data"></span> · <span id="pc-hora">19:00</span></p>
         <p class="pc-local" id="pc-local">Fukuroi-shi, Shizuoka. O endereço é confirmado com antecedência.</p>
         <p class="pc-obs" id="pc-obs"></p>
+        <a class="btn btn-dourado pc-mapa" id="pc-mapa" href="https://maps.app.goo.gl/GS7mqziqyWS84kT16" target="_blank" rel="noopener">Como chegar · ver no mapa</a>
       </div>
       <div class="avisos-lista" id="avisos-lista" hidden>
         <p class="pc-rotulo">Avisos do ministério</p>
@@ -584,6 +586,11 @@
         por("pc-hora", pc.hora);
         por("pc-local", pc.local);
         por("pc-obs", pc.observacao);
+        var mapa = document.getElementById("pc-mapa");
+        if (mapa) {
+          if (pc.mapaUrl) { mapa.href = pc.mapaUrl; mapa.hidden = false; }
+          else { mapa.hidden = true; }
+        }
         var avisos = d.avisos || [];
         if (avisos.length) {
           var caixa = document.getElementById("avisos-lista");
