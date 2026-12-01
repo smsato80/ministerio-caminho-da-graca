@@ -226,6 +226,21 @@
     letter-spacing:.22em;text-transform:uppercase;color:var(--dourado-claro);
   }
 
+  /* proximo culto e avisos (alimentados por avisos.json) */
+  .proximo-culto{
+    margin-top:26px;background:#fdfaf1;border:2px solid var(--dourado,#c8891b);border-radius:14px;
+    padding:26px 28px;text-align:center;box-shadow:0 10px 28px rgba(13,34,66,.06);
+  }
+  .pc-rotulo{
+    font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--dourado-claro,#c8891b);
+  }
+  .pc-linha{font-size:1.55rem;margin-top:10px;color:var(--azul-profundo,#0d2242)}
+  .pc-local{margin-top:8px;font-size:1.05rem}
+  .pc-obs{margin-top:6px;font-size:.98rem}
+  .avisos-lista{margin-top:22px;background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:24px 28px}
+  .avisos-lista ul{margin:12px 0 0 20px;text-align:left}
+  .avisos-lista li{margin-top:8px;font-size:1.02rem}
+
   /* cultos */
   .cartoes-cultos{
     display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;align-items:stretch;
@@ -464,6 +479,16 @@
           <span class="hora">10:00</span>
         </article>
       </div>
+      <div class="proximo-culto" id="proximo-culto">
+        <p class="pc-rotulo">Próximo culto</p>
+        <p class="pc-linha"><strong id="pc-dia">Sábado</strong> <span id="pc-data"></span> · <span id="pc-hora">19:00</span></p>
+        <p class="pc-local" id="pc-local">Fukuroi-shi, Shizuoka. O endereço é confirmado com antecedência.</p>
+        <p class="pc-obs" id="pc-obs"></p>
+      </div>
+      <div class="avisos-lista" id="avisos-lista" hidden>
+        <p class="pc-rotulo">Avisos do ministério</p>
+        <ul id="avisos-itens"></ul>
+      </div>
       <p class="nota-demo">Os cultos acontecem no sábado às 19:00 ou no domingo às 10:00, conforme a confirmação do local na agenda mensal. Nossa sede fica em Fukuroi-shi, na província de Shizuoka. Ainda não temos um local fixo de reunião, por isso o endereço de cada encontro é confirmado com antecedência.</p>
     </div>
   </section>
@@ -543,6 +568,37 @@
       });
     }, {threshold: 0.08});
     itens.forEach(function(el){ obs.observe(el); });
+  })();
+</script>
+
+<script>
+  (function(){
+    fetch("avisos.json", {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!d) { return; }
+        var pc = d.proximoCulto || {};
+        function por(id, valor){ var el = document.getElementById(id); if (el && valor) { el.textContent = valor; } }
+        por("pc-dia", pc.dia);
+        por("pc-data", pc.data ? "(" + pc.data + ")" : "");
+        por("pc-hora", pc.hora);
+        por("pc-local", pc.local);
+        por("pc-obs", pc.observacao);
+        var avisos = d.avisos || [];
+        if (avisos.length) {
+          var caixa = document.getElementById("avisos-lista");
+          var lista = document.getElementById("avisos-itens");
+          if (caixa && lista) {
+            avisos.forEach(function(a){
+              var li = document.createElement("li");
+              li.textContent = a;
+              lista.appendChild(li);
+            });
+            caixa.hidden = false;
+          }
+        }
+      })
+      .catch(function(){});
   })();
 </script>
 
