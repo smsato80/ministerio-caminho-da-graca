@@ -248,8 +248,9 @@
 
   /* cultos */
   .cartoes-cultos{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;align-items:stretch;
+    display:grid;grid-template-columns:1fr;gap:22px;margin:44px auto 0;max-width:560px;align-items:stretch;
   }
+  .culto .texto{margin-top:16px;font-size:.98rem;line-height:1.65;color:var(--tinta-suave)}
   @media (max-width:860px){.cartoes-cultos{grid-template-columns:1fr}}
   .culto{
     background:var(--papel);border:1px solid var(--linha);border-radius:14px;
@@ -469,19 +470,10 @@
       <hr class="regua" style="margin-top:22px">
       <div class="cartoes-cultos">
         <article class="culto">
-          <p class="dia">Sábado</p>
+          <p class="dia">Sábado ou Domingo</p>
           <p class="tipo">Culto</p>
-          <span class="hora">19:00</span>
-        </article>
-        <article class="culto culto-destaque">
-          <p class="dia">É um dia ou outro</p>
-          <p class="tipo">A cada semana, o culto acontece em um dos dois dias, conforme a agenda do mês. Não é nos dois.</p>
-          <span class="hora">Confirme o dia e o local</span>
-        </article>
-        <article class="culto">
-          <p class="dia">Domingo</p>
-          <p class="tipo">Culto</p>
-          <span class="hora">10:00</span>
+          <span class="hora">Sábado às 19:00 · Domingo às 10:00</span>
+          <p class="texto">A cada semana, o culto acontece em um dos dois dias, conforme a agenda do mês. Antes de sair de casa, confira no cartão do próximo culto, logo abaixo, o dia, o horário e o local confirmados. Vai ser uma alegria receber você.</p>
         </article>
       </div>
       <div class="proximo-culto" id="proximo-culto">
