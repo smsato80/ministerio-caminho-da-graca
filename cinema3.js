@@ -15,21 +15,19 @@
      completo num span .sr-only para o leitor de tela (padrão ML-038,
      sem aria-label no elemento pai).
 
-   ESTADO DE MOVIMENTO — precedência (homologação final):
-   1) a escolha manual salva (localStorage "mcg3-movimento" = on/off)
-      vence o sistema;
-   2) sem escolha salva, vale o prefers-reduced-motion do sistema;
-   3) mudança do sistema com a página aberta só tem efeito quando NÃO
-      há escolha manual salva (nunca briga com a escolha do visitante);
-   4) clicar no botão alterna o estado; se o novo estado coincide com
-      o que o sistema imporia sozinho, a escolha salva é APAGADA e o
-      sistema volta a valer — senão, a escolha é salva;
-   5) as classes do <html> são função pura do estado, em qualquer
-      caminho (carga, clique, mudança do sistema):
-        .sem-movimento    <=> movimento desligado;
-        .movimento-manual <=> movimento ligado APESAR de o sistema
-                              pedir redução (é o que autoriza a camada
-                              a contornar o bloco @media no CSS).
+   ESTADO DE MOVIMENTO — movimento SEMPRE ligado (decisão do Minoru,
+   04/12/2026: o botão manual de movimento foi removido do site):
+   1) o movimento nasce LIGADO para todo visitante; a chave antiga
+      do localStorage ("mcg3-movimento") é apagada na carga e nunca
+      mais é lida — nenhuma escolha manual antiga mantém o movimento
+      desligado;
+   2) a ÚNICA exceção é o prefers-reduced-motion do sistema
+      operacional (acessibilidade do aparelho, não é um botão): se
+      o aparelho pede redução, os efeitos assentam; uma mudança do
+      sistema com a página aberta é seguida na hora;
+   3) as classes do <html> são função pura do estado:
+        .sem-movimento <=> o sistema pede redução (movimento
+                           assentado).
 
    INSTRUMENTAÇÃO REAL: window.__MOTOR3 é alimentado pelo próprio
    motor a cada quadro (loops ativos, quadros, fps médio, partículas
@@ -40,18 +38,19 @@
   "use strict";
 
   var root = document.documentElement;
-  var CHAVE_MOVIMENTO = "mcg3-movimento";
+  var CHAVE_MOVIMENTO = "mcg3-movimento"; /* chave antiga: só p/ limpar */
 
-  /* ---------------- Estado de movimento ---------------- */
+  /* ---------------- Estado de movimento ----------------
+     Movimento SEMPRE ligado (sem botão, sem escolha salva): a chave
+     antiga do localStorage é apagada e ignorada. Só o
+     prefers-reduced-motion do sistema operacional assenta os
+     efeitos — padrão de acessibilidade do aparelho. */
   var mqReduz = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   var reduzSO = !!(mqReduz && mqReduz.matches);
-  var guardado = null; /* "on" | "off" | null (sem escolha salva) */
-  try {
-    var g0 = localStorage.getItem(CHAVE_MOVIMENTO);
-    if (g0 === "on" || g0 === "off") { guardado = g0; }
-  } catch(e) {}
-  var ligado = guardado ? (guardado === "on") : !reduzSO;
-  var origem = guardado ? "manual" : (reduzSO ? "sistema" : "padrao");
+  var guardado = null; /* sem escolha manual: sempre null */
+  try { localStorage.removeItem(CHAVE_MOVIMENTO); } catch(e) {}
+  var ligado = !reduzSO;
+  var origem = reduzSO ? "sistema" : "padrao";
 
   root.classList.add("fx");
 
@@ -140,48 +139,10 @@
   });
 
   /* ====================================================================
-     BOTÃO MANUAL DE MOVIMENTO — sempre presente (é ele que permite
-     ligar de volta). Estado visível, aria-pressed, escolha persistida
-     ou apagada conforme a regra 4 da precedência.
+     SEM BOTÃO DE MOVIMENTO (removido a pedido do Minoru, 04/12/2026):
+     o movimento fica sempre ligado; só o sistema operacional, via
+     prefers-reduced-motion, assenta os efeitos.
      ==================================================================== */
-  var botao = document.createElement("button");
-  botao.type = "button";
-  botao.className = "botao-movimento";
-  botao.innerHTML = '<span class="bm-ponto" aria-hidden="true"></span>' +
-    '<span>Movimento</span><span class="bm-estado" aria-hidden="true"></span>';
-  /* POSIÇÃO DO BOTÃO (ajuste 1 da promoção ao site oficial):
-     no desktop, a pílula flutua no canto inferior esquerdo, como
-     homologado. No celular (<= 720px), flutuando ela cobria parte
-     do CTA do hero na primeira tela (medido em 390x900 e 430x900);
-     por isso, no celular o botão entra no FLUXO da página, logo
-     depois dos CTAs do hero (.hero .acoes), com a classe .em-fluxo.
-     Se a largura cruzar o breakpoint com a página aberta, o botão
-     é reposicionado na hora. */
-  var mqBotaoFluxo = window.matchMedia ? window.matchMedia("(max-width: 720px)") : null;
-  function posicionarBotao(){
-    var acoes = document.querySelector(".hero .acoes");
-    if (mqBotaoFluxo && mqBotaoFluxo.matches && acoes && acoes.parentNode) {
-      if (botao.parentNode !== acoes.parentNode || botao.previousElementSibling !== acoes) {
-        acoes.parentNode.insertBefore(botao, acoes.nextSibling);
-      }
-      botao.classList.add("em-fluxo");
-    } else {
-      if (botao.parentNode !== document.body) { document.body.appendChild(botao); }
-      botao.classList.remove("em-fluxo");
-    }
-  }
-  posicionarBotao();
-  if (mqBotaoFluxo) {
-    if (mqBotaoFluxo.addEventListener) { mqBotaoFluxo.addEventListener("change", posicionarBotao); }
-    else if (mqBotaoFluxo.addListener) { mqBotaoFluxo.addListener(posicionarBotao); }
-  }
-  var bmEstado = botao.querySelector(".bm-estado");
-  function atualizaBotao(){
-    botao.setAttribute("aria-pressed", ligado ? "true" : "false");
-    botao.setAttribute("aria-label",
-      ligado ? "Desativar animações contínuas" : "Ativar animações contínuas");
-    bmEstado.textContent = ligado ? "ligado" : "desligado";
-  }
   function aplicarEstado(){
     root.classList.toggle("sem-movimento", !ligado);
     root.classList.toggle("movimento-manual", ligado && reduzSO);
@@ -189,7 +150,6 @@
     MOTOR.movimento.origem = origem;
     MOTOR.movimento.reduzSO = reduzSO;
     MOTOR.movimento.escolhaSalva = guardado;
-    atualizaBotao();
   }
   var assentarAbertura = null; /* registrado por montar() */
   /* FIXAR O ESTADO FINAL: uma transição JÁ EM VOO não é cancelada só
@@ -240,30 +200,11 @@
     }
     aplicarEstado();
   }
-  botao.addEventListener("click", function(){
-    var alvo = !ligado;
-    var impostoPeloSistema = !reduzSO;
-    if (alvo === impostoPeloSistema) {
-      /* O novo estado é o mesmo que o sistema imporia: a escolha é
-         apagada e o sistema volta a valer (inclusive mudanças futuras). */
-      guardado = null;
-      try { localStorage.removeItem(CHAVE_MOVIMENTO); } catch(e) {}
-      definirLigado(alvo, reduzSO ? "sistema" : "padrao");
-    } else {
-      guardado = alvo ? "on" : "off";
-      try { localStorage.setItem(CHAVE_MOVIMENTO, guardado); } catch(e) {}
-      definirLigado(alvo, "manual");
-    }
-  });
   function aoMudarSistema(e){
+    /* Sem escolha manual, o sistema manda: pediu redução, assenta;
+       deixou de pedir, o movimento volta. */
     reduzSO = !!e.matches;
-    if (guardado === null) {
-      definirLigado(!reduzSO, reduzSO ? "sistema" : "padrao");
-    } else {
-      /* Escolha manual salva vence: só as classes são recalculadas
-         (.movimento-manual depende de reduzSO), o estado não muda. */
-      aplicarEstado();
-    }
+    definirLigado(!reduzSO, reduzSO ? "sistema" : "padrao");
   }
   if (mqReduz) {
     if (mqReduz.addEventListener) { mqReduz.addEventListener("change", aoMudarSistema); }
@@ -361,8 +302,18 @@
         overlay.className = "reveal-abertura";
         overlay.setAttribute("aria-hidden", "true");
         overlay.innerHTML = '<div class="reveal-marca"><div class="reveal-luz"></div>' +
-          '<img src="assets/logo-emblema-novo.png" alt="">' +
+          '<img src="assets/logo-emblema-novo.webp" alt="">' +
           '<div class="reveal-linha"></div></div>';
+        /* Otimização da logo (04/12/2026): a abertura usa o WebP
+           leve; se o navegador não conseguir carregá-lo, o onerror
+           volta sozinho pro PNG original, byte a byte o de sempre. */
+        var imgAbertura = overlay.querySelector("img");
+        if (imgAbertura) {
+          imgAbertura.onerror = function(){
+            this.onerror = null;
+            this.src = "assets/logo-emblema-novo.png";
+          };
+        }
         document.body.appendChild(overlay);
       }
     } catch(e) {}
@@ -404,7 +355,7 @@
        ordem), remove o overlay e mata as transições dos atores
        (classe .assentado) — o conteúdo aparece em estado final, sem
        espera e sem meio-termo. Usado pelo skip (clique/toque no
-       overlay) e pelo desligar do botão durante a abertura. */
+       overlay) e pelo assentamento quando o sistema pede redução. */
     assentarAbertura = function(){
       root.classList.add("assentado");
       passos.forEach(function(p){

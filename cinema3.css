@@ -10,7 +10,9 @@
    - profundidade em camadas (foto lenta, luz mais rápida, vinheta);
    - linha do tempo também no celular;
    - efeitos contínuos suspensos fora da tela (classe .zona-off);
-   - botão manual de movimento (classe .sem-movimento = página estática);
+   - movimento sempre ligado (sem botão manual; a classe
+     .sem-movimento só assenta a página quando o sistema operacional
+     pede redução, via prefers-reduced-motion);
    - dourado de texto aprofundado sobre fundos claros (contraste 50+).
    Arquivo ADICIONAL: nenhuma regra do CSS original é alterada.
    Tudo depende da classe "fx" no <html> (posta pelo cinema3.js).
@@ -25,42 +27,8 @@
   --dourado-texto:#8a5c08;
 }
 
-/* ---------- Botão manual de movimento (criado pelo cinema3.js) ----------
-   Homologação: área de toque de 48px de altura (alvo >= 44px), rótulo
-   em 14px e contraste AA sobre qualquer fundo (azul profundo a 93%
-   sobre o creme rende ~#16305a; texto creme e dourado-claro passam
-   de 7:1 — medido na homologação). */
-.botao-movimento{
-  position:fixed;left:14px;bottom:14px;z-index:95;
-  display:inline-flex;align-items:center;gap:9px;
-  min-height:48px;min-width:48px;touch-action:manipulation;
-  background:rgba(13,34,66,.93);color:#e9e2d0;
-  border:1px solid rgba(227,170,60,.65);border-radius:999px;
-  padding:12px 18px;font-family:inherit;font-size:.875rem;font-weight:700;
-  letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
-  box-shadow:0 10px 24px rgba(13,34,66,.28);
-  transition:border-color .3s ease, background .3s ease;
-}
-.botao-movimento:hover{border-color:var(--dourado-claro)}
-.botao-movimento:focus-visible{outline:2px solid var(--dourado);outline-offset:3px}
-.botao-movimento .bm-ponto{
-  width:8px;height:8px;border-radius:50%;flex:0 0 auto;
-  background:var(--dourado-claro);box-shadow:0 0 9px rgba(227,170,60,.85);
-}
-.botao-movimento[aria-pressed="false"] .bm-ponto{background:#93a3bd;box-shadow:none}
-.botao-movimento .bm-estado{color:var(--dourado-claro)}
-.botao-movimento[aria-pressed="false"] .bm-estado{color:#93a3bd}
-
-/* Celular (<= 720px): o botão de movimento entra no FLUXO da página,
-   logo depois dos CTAs do hero (classe .em-fluxo posta pelo cinema3.js)
-   — ajuste 1 da promoção ao site oficial: nada flutuando sobre o CTA
-   na primeira tela. O tamanho cheio (48px de altura, rótulo de 14px)
-   é o da regra base acima, válido em qualquer largura. */
-.botao-movimento.em-fluxo{
-  position:static;display:flex;width:fit-content;
-  margin:22px auto 4px;
-  box-shadow:0 6px 16px rgba(13,34,66,.20);
-}
+/* ---------- (Botão manual de movimento REMOVIDO em 04/12/2026,
+   a pedido do Minoru: movimento sempre ligado, sem botão nem CSS.) -- */
 
 /* ---------- Foco visível (acessibilidade) ---------- */
 a:focus-visible,.btn:focus-visible,nav a:focus-visible{
@@ -555,5 +523,4 @@ html.fx.assentado .reveal-abertura{transition:none !important}
   html.movimento-manual .hero-luz{transition:opacity .9s ease !important}
   html.movimento-manual header{transition:background .5s ease, border-color .5s ease !important}
   html.movimento-manual .header-in{transition:background .55s ease, box-shadow .55s ease, border-color .55s ease, border-radius .55s ease, padding .55s ease !important}
-  html.movimento-manual .botao-movimento{transition:border-color .3s ease, background .3s ease !important}
 }
