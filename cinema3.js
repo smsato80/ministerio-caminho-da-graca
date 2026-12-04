@@ -418,6 +418,15 @@
       overlay.addEventListener("click", assentarAbertura);
       overlay.addEventListener("touchstart", assentarAbertura, {passive:true});
     }
+    /* RETORNO NA MESMA SESSÃO (recarga ou volta à página): a flag
+       mcg-reveal está presente e NÃO há overlay — a abertura já foi
+       vista nesta sessão. O hero NÃO pode repetir os estágios da
+       coreografia: medido numa recarga com cache, o emblema era
+       escondido pela classe .coreo e só voltava a ficar visível aos
+       ~3,2s (o relógio inteiro de 2,2–2,9s rodava de novo, sem véu).
+       Aqui o hero nasce ASSENTADO, em estado final, na primeira
+       pintura — o mesmo caminho provado do skip e do desligar. */
+    if (!overlay) { assentarAbertura(); }
     /* Rede de segurança: nada fica preso se algo falhar */
     setTimeout(function(){
       passos.forEach(function(p){ if (!p.feito) { p.feito = true; try { p.fn(); } catch(e) {} } });
