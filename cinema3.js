@@ -704,10 +704,10 @@
       d.className = "divisor";
       d.setAttribute("aria-hidden", "true");
       d.innerHTML = '<svg viewBox="0 0 600 24" preserveAspectRatio="none" focusable="false">' +
-        '<path pathLength="100" vector-effect="non-scaling-stroke" d="M0 12 H262"/>' +
-        '<path pathLength="100" vector-effect="non-scaling-stroke" d="M338 12 H600"/>' +
-        '<path class="divisor-cruz" pathLength="100" vector-effect="non-scaling-stroke" d="M300 4 V20"/>' +
-        '<path class="divisor-cruz" pathLength="100" vector-effect="non-scaling-stroke" d="M293 9 H307"/>' +
+        '<path pathLength="100" vector-effect="non-scaling-stroke" d="M0 12 H289"/>' +
+        '<path pathLength="100" vector-effect="non-scaling-stroke" d="M311 12 H600"/>' +
+        '<path class="divisor-cruz" pathLength="100" vector-effect="non-scaling-stroke" d="M300 5 V19"/>' +
+        '<path class="divisor-cruz" pathLength="100" vector-effect="non-scaling-stroke" d="M294 9.5 H306"/>' +
         '</svg>';
       return d;
     }
